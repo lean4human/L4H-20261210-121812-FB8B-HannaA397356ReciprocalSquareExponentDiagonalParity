@@ -24,6 +24,30 @@
           "value": "这条猜想刻画由倒数幂关系定义的级数的每一项系数的奇偶性。奇数项的下标恰好是 2 的幂减 1。"
         }
       },
+      "review": {
+        "boundary_cases": "Degrees zero and one set the normalization, the diagonal starts at degree two, and the parity equivalence includes n = 0 with k = 0 and n = 1 with k = 1.",
+        "correspondence": {
+          "conclusion": "At every natural index n, the integer coefficient of A is odd if and only if n + 1 equals 2 raised to some natural exponent k.",
+          "correspondence": "The fixed generating_equation and generating_unique identify the normalized inverse pair used by the target. Its coefficient at degree n is a n in the fixed upstream parity theorem.",
+          "definitions": "A is an integer formal power series, a(n) is its coefficient at degree n, and R is its formal reciprocal, expressed by R * A = 1.",
+          "hypotheses": "The constant and linear coefficients of A both equal one. At every degree m greater than one, the coefficients at degree m of R to powers m squared and m squared minus one agree.",
+          "reviewer": "site-review-E7Nr8U_J0I5CIbkdRPOTkpwjcCaNUxkJK5F7TBv0Lrg",
+          "scope": "The target covers the first COMMENTS conjecture in full. The second COMMENTS conjecture at line 202 concerns nondivisibility by three and has a separate archive entry.",
+          "source_statement": "OEIS A397356 NAME line 131 and EXAMPLE lines 259 and 293 specify the ordinary generating series. COMMENTS line 200 asks for the parity equivalence and OFFSET line 184 starts the index at zero."
+        },
+        "dependencies": "Target.lean imports Mathlib for integer power series, natural powers, and integer Odd. The proof submission pins the TrureTuring generation and parity declarations to one full revision.",
+        "domains": "The source uses a zero-based integer sequence and ordinary formal power series over the integers. All degrees and exponents are natural numbers.",
+        "evidence": {
+          "audit_sha256": "e0faaef0be5d2c9c565dec121c6c6e540dc58779cabb4e24d506ae6da4a77fb5",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ed5679dadfdbefd699e8e068474a0c83c351de37497909d66a8173fd2c0f033b"
+        },
+        "nonvacuity": "The fixed generating_equation supplies an integer inverse pair with both initial values and all diagonal constraints. The fixed generating_unique identifies every pair admitted by the Lean assumptions.",
+        "preparer": "site-publication-3f2c655613fb7b8e401bff46c9474e4cce051737",
+        "reviewer": "site-review-E7Nr8U_J0I5CIbkdRPOTkpwjcCaNUxkJK5F7TBv0Lrg",
+        "source_sha256": "92722caca3c4cf3c4c974ba9ca169c8ef117db6695170848ff12fb77c7aff412",
+        "target_digest": "31f2876f5a72a292b0defb8a6820de6befffa13f16a1ccb64cd78f86b89e7b34"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "3f2c655613fb7b8e401bff46c9474e4cce051737",
         "sha256": "92722caca3c4cf3c4c974ba9ca169c8ef117db6695170848ff12fb77c7aff412"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "31f2876f5a72a292b0defb8a6820de6befffa13f16a1ccb64cd78f86b89e7b34"
     }
   }
