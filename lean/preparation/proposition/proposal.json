@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $A(x)=\\sum_{n\\ge 0}a(n)x^n\\in\\mathbb Z[[x]]$ be the ordinary generating series of OEIS A397356.",
+      "id": "integer-series",
+      "lean_fragment": "∀ (A R : PowerSeries ℤ),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$A(0)=A'(0)=1$",
+      "id": "normalization",
+      "lean_fragment": "coeff 0 A = 1 →\n    coeff 1 A = 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In the Lean target, $R(x)A(x)=1$ expresses that $R(x)=1/A(x)$.",
+      "id": "formal-reciprocal",
+      "lean_fragment": "R * A = 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$n\\ge 2$:\n$$[x^n]\\frac{1}{A(x)^{n^2}}=[x^n]\\frac{1}{A(x)^{n^2-1}}.$$",
+      "id": "reciprocal-diagonal",
+      "lean_fragment": "(∀ m : ℕ, 1 < m → coeff m (R ^ (m ^ 2)) = coeff m (R ^ (m ^ 2 - 1))) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Paul D. Hanna conjectured that for every integer $n\\ge 0$,\n$$a(n)\\text{ is odd}\\quad\\Longleftrightarrow\\quad\\exists\\,k\\in\\mathbb Z_{\\ge 0},\\ n+1=2^k.$$",
+      "id": "parity-iff",
+      "lean_fragment": "∀ n : ℕ, Odd (coeff n A) ↔ ∃ k : ℕ, n + 1 = 2 ^ k",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3f2c655613fb7b8e401bff46c9474e4cce051737",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target states the first conjecture for all natural indices through the normalized inverse pair. The fixed TrureTuring existence and uniqueness declarations identify that series, and the parity theorem proves both implications.",
+      "credit": "Paul D. Hanna posed the conjecture in OEIS A397356, COMMENTS line 200. The entry’s AUTHOR field is dated 3 July 2026. TrureTuring supplies the prior Lean proof at commit 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+      "motivation": "Hanna asks for the exact odd-coefficient indices in the integer series defined by the reciprocal square-exponent diagonal equation.",
+      "statement": "Let $A(x)=\\sum_{n\\ge 0}a(n)x^n\\in\\mathbb Z[[x]]$ be the ordinary generating series of OEIS A397356. It is determined by $A(0)=A'(0)=1$ and the following identity for each integer $n\\ge 2$:\n$$[x^n]\\frac{1}{A(x)^{n^2}}=[x^n]\\frac{1}{A(x)^{n^2-1}}.$$\n\nPaul D. Hanna conjectured that for every integer $n\\ge 0$,\n$$a(n)\\text{ is odd}\\quad\\Longleftrightarrow\\quad\\exists\\,k\\in\\mathbb Z_{\\ge 0},\\ n+1=2^k.$$",
+      "title": "Hanna’s parity conjecture for OEIS A397356"
+    },
+    "zh": {
+      "contribution": "Lean 以规范化的互逆级数对表达第一条猜想。固定上游的存在性和唯一性定理确定所指级数，奇偶性定理覆盖每个自然数下标及双向蕴含。",
+      "credit": "Paul D. Hanna 在 OEIS A397356 评论栏提出第一条猜想，条目作者栏日期为 2026 年 7 月 3 日。TrureTuring 项目在固定提交 1161e97e2525bf5f234321685d4420c8c52f30a4 提供既有 Lean 证明。",
+      "motivation": "Hanna 要求精确刻画由倒数平方指数对角等式定义的整数级数中，系数为奇数的全部下标。",
+      "statement": "设 $A(x)=\\sum_{n\\ge 0}a(n)x^n\\in\\mathbb Z[[x]]$ 是 OEIS A397356 的普通生成级数。它由 $A(0)=A'(0)=1$ 以及对每个整数 $n\\ge 2$ 成立的下列等式确定。\n$$[x^n]\\frac{1}{A(x)^{n^2}}=[x^n]\\frac{1}{A(x)^{n^2-1}}.$$\n\nPaul D. Hanna 猜想，对每个整数 $n\\ge 0$，\n$$a(n)\\text{ 为奇数}\\quad\\Longleftrightarrow\\quad\\exists\\,k\\in\\mathbb Z_{\\ge 0},\\ n+1=2^k.$$",
+      "title": "Hanna 关于 OEIS A397356 的奇偶性猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-121812-FB8B-HannaA397356ReciprocalSquareExponentDiagonalParity",
+  "review_scope": {
+    "boundary_cases": "Degrees zero and one set the normalization, the diagonal starts at degree two, and the parity equivalence includes n = 0 with k = 0 and n = 1 with k = 1.",
+    "correspondence": {
+      "conclusion": "At every natural index n, the integer coefficient of A is odd if and only if n + 1 equals 2 raised to some natural exponent k.",
+      "correspondence": "The fixed generating_equation and generating_unique identify the normalized inverse pair used by the target. Its coefficient at degree n is a n in the fixed upstream parity theorem.",
+      "definitions": "A is an integer formal power series, a(n) is its coefficient at degree n, and R is its formal reciprocal, expressed by R * A = 1.",
+      "hypotheses": "The constant and linear coefficients of A both equal one. At every degree m greater than one, the coefficients at degree m of R to powers m squared and m squared minus one agree.",
+      "reviewer": "site-review-E7Nr8U_J0I5CIbkdRPOTkpwjcCaNUxkJK5F7TBv0Lrg",
+      "scope": "The target covers the first COMMENTS conjecture in full. The second COMMENTS conjecture at line 202 concerns nondivisibility by three and has a separate archive entry.",
+      "source_statement": "OEIS A397356 NAME line 131 and EXAMPLE lines 259 and 293 specify the ordinary generating series. COMMENTS line 200 asks for the parity equivalence and OFFSET line 184 starts the index at zero."
+    },
+    "dependencies": "Target.lean imports Mathlib for integer power series, natural powers, and integer Odd. The proof submission pins the TrureTuring generation and parity declarations to one full revision.",
+    "domains": "The source uses a zero-based integer sequence and ordinary formal power series over the integers. All degrees and exponents are natural numbers.",
+    "nonvacuity": "The fixed generating_equation supplies an integer inverse pair with both initial values and all diagonal constraints. The fixed generating_unique identifies every pair admitted by the Lean assumptions.",
+    "preparer": "site-publication-3f2c655613fb7b8e401bff46c9474e4cce051737",
+    "reviewer": "site-review-E7Nr8U_J0I5CIbkdRPOTkpwjcCaNUxkJK5F7TBv0Lrg",
+    "source_sha256": "92722caca3c4cf3c4c974ba9ca169c8ef117db6695170848ff12fb77c7aff412",
+    "target_digest": "31f2876f5a72a292b0defb8a6820de6befffa13f16a1ccb64cd78f86b89e7b34"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "OEIS A397356, COMMENTS (%C), first conjecture, “Conjecture: for n >= 0, a(n) is odd iff n+1 is a power of 2.” The generating equation and normalization are in NAME (%N), and the zero-based series is in OFFSET and EXAMPLE.",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna posed the parity conjecture in OEIS A397356. The TrureTuring project proved the full equivalence in Lean in D5.S1.Recurrence.Residue.ReciprocalSquareExponentDiagonalParity.hanna_conjecture_a397356 at 1161e97e2525bf5f234321685d4420c8c52f30a4. The same module verifies the generating equation and uniqueness of its normalized inverse pair.",
+    "revision": "3f2c655613fb7b8e401bff46c9474e4cce051737",
+    "sha256": "92722caca3c4cf3c4c974ba9ca169c8ef117db6695170848ff12fb77c7aff412"
+  },
+  "source_digest": "92722caca3c4cf3c4c974ba9ca169c8ef117db6695170848ff12fb77c7aff412",
+  "sources": {
+    "README.md": {
+      "sha256": "92722caca3c4cf3c4c974ba9ca169c8ef117db6695170848ff12fb77c7aff412"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen PowerSeries\n\ndef wishpool_target_prop : Prop :=\n  ∀ (A R : PowerSeries ℤ),\n    R * A = 1 →\n    coeff 0 A = 1 →\n    coeff 1 A = 1 →\n    (∀ m : ℕ, 1 < m → coeff m (R ^ (m ^ 2)) = coeff m (R ^ (m ^ 2 - 1))) →\n    ∀ n : ℕ, Odd (coeff n A) ↔ ∃ k : ℕ, n + 1 = 2 ^ k\n",
+    "state": "preparing",
+    "target_digest": "31f2876f5a72a292b0defb8a6820de6befffa13f16a1ccb64cd78f86b89e7b34"
+  },
+  "target_id": "proposition"
+}

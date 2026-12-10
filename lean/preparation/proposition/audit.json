@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "OFFSET starts at zero, and the example begins with a constant term and a linear term without factorial weights.",
+      "clause": "integer-series",
+      "conclusion": "The conclusion uses the coefficients of the original A. The separate series R enters the definition of A through its reciprocal powers.",
+      "definitions": "The source sums a(n) times x to the nth power in an ordinary series. Lean reads the same integer coefficient as coeff n A.",
+      "dependencies": "Mathlib supplies integer power series and coefficient extraction. The fixed a declaration is coeff n generatingSeries.",
+      "hypotheses": "The series A is specified by the normalization at degrees zero and one, the formal inverse relation, and the diagonal identities audited below.",
+      "nonvacuity": "The fixed generating_equation gives generatingSeries and reciprocalSeries over the integers with the required properties.",
+      "quantifiers": "The target binds arbitrary A and R in PowerSeries ℤ. Coefficients of A are indexed by natural degrees including zero.",
+      "scope_and_credit": "Hanna’s OEIS NAME, OFFSET and EXAMPLE identify the integer sequence whose coefficients appear in the first conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The equalities fix exactly degrees zero and one, before degree two starts the diagonal identity.",
+      "clause": "normalization",
+      "conclusion": "The initial values normalize the series in the parity conclusion. The inverse relation then gives R coefficients one and minus one.",
+      "definitions": "Evaluation A(0) means the constant coefficient. Evaluation of the first formal derivative at zero means coeff 1 A.",
+      "dependencies": "Mathlib coefficient operations express the two values. The fixed generating_equation supplies their formal witness.",
+      "hypotheses": "The source requires A(0) = A′(0) = 1, and Lean imposes coeff 0 A = 1 followed by coeff 1 A = 1.",
+      "nonvacuity": "The OEIS example starts with 1 + x. The fixed generating_equation explicitly includes both corresponding initial values.",
+      "quantifiers": "The same A must satisfy both normalization equalities simultaneously for every pair considered in the target.",
+      "scope_and_credit": "Hanna supplies both equalities in NAME. They are visible in EXAMPLE and are part of the definition of the conjecture’s series.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The product at degrees zero and one gives R coefficients one and minus one, matching the example of 1/A(x).",
+      "clause": "formal-reciprocal",
+      "conclusion": "The two reciprocal powers in NAME become the natural powers of the same R, preserving each exponent.",
+      "definitions": "One is the constant unit series. R * A = 1 identifies R with the multiplicative inverse of A in the formal power series ring.",
+      "dependencies": "Mathlib supplies the commutative formal power series ring and its multiplication. The fixed upstream declarations supply existence and uniqueness.",
+      "hypotheses": "The constant coefficient one permits formal inversion over the integers. The inverse relation is imposed together with both initial coefficients of A.",
+      "nonvacuity": "The fixed generating_equation gives a pair with product one. The fixed generating_unique identifies any pair satisfying the normalization and diagonal.",
+      "quantifiers": "Lean binds the reciprocal series R with A and requires R * A = 1 before considering the diagonal hypotheses.",
+      "scope_and_credit": "Hanna uses reciprocal powers in NAME and gives the first coefficients of 1/A(x) in EXAMPLE. R is the Lean-side name for this reciprocal.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first constrained degree is two, with exponents four and three. The two normalization equalities handle the lower degrees.",
+      "clause": "reciprocal-diagonal",
+      "conclusion": "The diagonal is an equality between two coefficients at one degree and is a defining hypothesis of the parity target.",
+      "definitions": "The coefficient of x to degree m in each reciprocal power is encoded by coeff m of the corresponding natural power of R.",
+      "dependencies": "Mathlib provides natural powers and coefficient extraction. The fixed generating_unique uses the same diagonal formula.",
+      "hypotheses": "Lean uses the shared inverse R and exponents m ^ 2 and m ^ 2 - 1 under exactly the source restriction m greater than one.",
+      "nonvacuity": "The fixed generating_equation satisfies the equality for every degree above one on the normalized inverse pair.",
+      "quantifiers": "For every natural m with 1 < m, both sides use the same m for coefficient extraction and for selecting the exponents.",
+      "scope_and_credit": "Hanna states the identity in NAME and repeats it after the two reciprocal-power tables in EXAMPLE. It defines the shared sequence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Index zero is included with coefficient one and exponent zero. Index one is included with coefficient one and exponent one.",
+      "clause": "parity-iff",
+      "conclusion": "The source says iff and Lean uses ↔, including oddness implying a power of two and the power-of-two property implying oddness.",
+      "definitions": "Odd applies to the integer coefficient of A at degree n. The power-of-two condition is n + 1 = 2 ^ k in the naturals.",
+      "dependencies": "Mathlib provides integer Odd. TrureTuring’s fixed hanna_conjecture_a397356 proves the exact equivalence for the canonical coefficients.",
+      "hypotheses": "The coefficient belongs to the normalized A from the preceding clauses, with zero allowed for both the index and the exponent.",
+      "nonvacuity": "The fixed existence theorem supplies the sequence, uniqueness identifies every qualifying A, and n = 0 is an included odd index.",
+      "quantifiers": "Every n in ℕ is in scope. The power-of-two side of the equivalence has an existential exponent k in ℕ.",
+      "scope_and_credit": "The claim is Paul D. Hanna’s first COMMENTS conjecture at line 200. TrureTuring supplies its formal proof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ed5679dadfdbefd699e8e068474a0c83c351de37497909d66a8173fd2c0f033b",
+  "repository": "lean4human/L4H-20261210-121812-FB8B-HannaA397356ReciprocalSquareExponentDiagonalParity",
+  "reviewer_operation": "site-review-E7Nr8U_J0I5CIbkdRPOTkpwjcCaNUxkJK5F7TBv0Lrg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript and Lean preserve the complete first COMMENTS conjecture of OEIS A397356. OFFSET and EXAMPLE identify the zero-based ordinary integer series. NAME supplies both normalization conditions and the reciprocal coefficient identity. COMMENTS line 200 supplies the parity equivalence at all indices. The fixed upstream existence and uniqueness declarations identify the series quantified over by Lean. The independent modulo-three assertion at line 202 has its own archive entry. Hanna is credited for the conjecture and TrureTuring for the later formal proof.",
+  "source_digest": "92722caca3c4cf3c4c974ba9ca169c8ef117db6695170848ff12fb77c7aff412",
+  "target_id": "proposition"
+}
