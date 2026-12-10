@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-121812-FB8B-HannaA397356ReciprocalSquareExponentDiagonalParity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $A(x)=\\sum_{n\\ge 0}a(n)x^n\\in\\mathbb Z[[x]]$ be the ordinary generating series of OEIS A397356. It is determined by $A(0)=A'(0)=1$ and the following identity for each integer $n\\ge 2$:\n$$[x^n]\\frac{1}{A(x)^{n^2}}=[x^n]\\frac{1}{A(x)^{n^2-1}}.$$\n\nPaul D. Hanna conjectured that for every integer $n\\ge 0$,\n$$a(n)\\text{ is odd}\\quad\\Longleftrightarrow\\quad\\exists\\,k\\in\\mathbb Z_{\\ge 0},\\ n+1=2^k.$$",
+          "title": "Hanna’s parity conjecture for OEIS A397356",
+          "value": "The conjecture determines the parity of every coefficient in a series defined by reciprocal powers. Its odd terms occur exactly at indices one less than a power of two."
+        },
+        "zh": {
+          "statement": "设 $A(x)=\\sum_{n\\ge 0}a(n)x^n\\in\\mathbb Z[[x]]$ 是 OEIS A397356 的普通生成级数。它由 $A(0)=A'(0)=1$ 以及对每个整数 $n\\ge 2$ 成立的下列等式确定。\n$$[x^n]\\frac{1}{A(x)^{n^2}}=[x^n]\\frac{1}{A(x)^{n^2-1}}.$$\n\nPaul D. Hanna 猜想，对每个整数 $n\\ge 0$，\n$$a(n)\\text{ 为奇数}\\quad\\Longleftrightarrow\\quad\\exists\\,k\\in\\mathbb Z_{\\ge 0},\\ n+1=2^k.$$",
+          "title": "Hanna 关于 OEIS A397356 的奇偶性猜想",
+          "value": "这条猜想刻画由倒数幂关系定义的级数的每一项系数的奇偶性。奇数项的下标恰好是 2 的幂减 1。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "OEIS A397356, COMMENTS (%C), first conjecture, “Conjecture: for n >= 0, a(n) is odd iff n+1 is a power of 2.” The generating equation and normalization are in NAME (%N), and the zero-based series is in OFFSET and EXAMPLE.",
+        "path": "README.md",
+        "prior_credit": "Paul D. Hanna posed the parity conjecture in OEIS A397356. The TrureTuring project proved the full equivalence in Lean in D5.S1.Recurrence.Residue.ReciprocalSquareExponentDiagonalParity.hanna_conjecture_a397356 at 1161e97e2525bf5f234321685d4420c8c52f30a4. The same module verifies the generating equation and uniqueness of its normalized inverse pair.",
+        "revision": "3f2c655613fb7b8e401bff46c9474e4cce051737",
+        "sha256": "92722caca3c4cf3c4c974ba9ca169c8ef117db6695170848ff12fb77c7aff412"
+      },
+      "state": "preparing",
+      "target_digest": "31f2876f5a72a292b0defb8a6820de6befffa13f16a1ccb64cd78f86b89e7b34"
+    }
+  }
 }
